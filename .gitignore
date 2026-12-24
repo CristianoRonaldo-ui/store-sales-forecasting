@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+
+# Raw data (download from Kaggle)
+data/
+
+# Python cache
+__pycache__/
+.pytest_cache/
+
+# Secrets
+.env
+kaggle.json
+
+# macOS
+.DS_Store
