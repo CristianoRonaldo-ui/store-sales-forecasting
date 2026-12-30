@@ -5,7 +5,7 @@ Goal: forecast daily store sales and compare a simple baseline, linear regressio
 ## Milestones
 
 - [x] 1. Setup
-- [ ] 2. Exploratory data analysis
+- [x] 2. Exploratory data analysis
 - [ ] 3. Problem framing and baseline
 - [ ] 4. Features and linear regression
 - [ ] 5. Tree-based models
@@ -41,3 +41,18 @@ Decisions:
 - Do not use same-day transactions as a feature, because they are unknown at prediction time (data leakage).
 
 Next: plot total sales over time to see trend and seasonality, then choose a small set of stores and product families.
+
+## Session 3 (2026-12-29)
+
+Done: plotted total sales, weekday and monthly seasonality, ranked families and stores, and chose a small scope for training.
+
+Findings:
+- Sales grow over the years, peak in December, and drop close to zero on January 1.
+- Sunday is the strongest weekday and Thursday is the weakest.
+- PRODUCE is recorded as almost zero for long periods before June 2015, and BEVERAGES jumps at the same times. This looks like a change in how data was recorded, but it is not confirmed.
+
+Decisions:
+- Use stores 44, 45, 47, 3, 49 and families GROCERY I, BEVERAGES, PRODUCE, because they sell the most and 15 series train quickly.
+- Use data from 2015-07-01 onward, because the earlier on/off periods would teach the model wrong patterns.
+
+Next: start milestone 3: build the scoped dataset, split train/validation by time (last 16 days), choose a metric, and build a seasonal naive baseline (same weekday, last known week).
