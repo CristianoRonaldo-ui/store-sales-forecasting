@@ -6,7 +6,7 @@ Goal: forecast daily store sales and compare a simple baseline, linear regressio
 
 - [x] 1. Setup
 - [x] 2. Exploratory data analysis
-- [ ] 3. Problem framing and baseline
+- [x] 3. Problem framing and baseline
 - [ ] 4. Features and linear regression
 - [ ] 5. Tree-based models
 - [ ] 6. Error analysis
@@ -56,3 +56,18 @@ Decisions:
 - Use data from 2015-07-01 onward, because the earlier on/off periods would teach the model wrong patterns.
 
 Next: start milestone 3: build the scoped dataset, split train/validation by time (last 16 days), choose a metric, and build a seasonal naive baseline (same weekday, last known week).
+
+## Session 4 (2027-01-01)
+
+Done: built the scoped dataset (11,655 rows), split train and validation by time, wrote the RMSLE metric, and scored a seasonal naive baseline.
+
+Result: baseline RMSLE = 0.1707 on validation (2017-07-31 to 2017-08-15, 240 rows). Every later model must beat this on the same rows.
+
+Decisions:
+- Filled the missing December 25 rows with zero sales, assuming the stores were closed.
+- Split by time instead of randomly, because a random split lets the model see days right next to the ones it predicts.
+- Used the last 16 days for validation, because the Kaggle test set also covers 16 days.
+- Chose RMSLE, because it measures relative error, so high-volume series do not dominate the score.
+- Predicted every validation day from the last week of train only, because later sales are unknown at prediction time.
+
+Next: start milestone 4: build date, promotion, and lag features that are known at prediction time, then train a linear regression. Check whether promotions and paydays explain the low predictions on August 1-2.
