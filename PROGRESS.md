@@ -71,3 +71,24 @@ Decisions:
 - Predicted every validation day from the last week of train only, because later sales are unknown at prediction time.
 
 Next: start milestone 4: build date, promotion, and lag features that are known at prediction time, then train a linear regression. Check whether promotions and paydays explain the low predictions on August 1-2.
+
+## Session 5 (2027-01-02)
+
+Done: built calendar, payday, lag, and rolling mean features, moved RMSLE into a shared module, and trained a linear regression.
+
+Results on the same 240 validation rows (RMSLE):
+- Seasonal naive baseline: 0.1707
+- Linear regression, 4 numeric features: 0.1418
+- Added one-hot weekday: 0.1468
+- Switched sales to log scale: 0.1492
+- Removed closed days from train: 0.1338 (best)
+
+Decisions:
+- Used lag 21, because lags under 16 days need sales that are unknown at prediction time, and 21 keeps the same weekday.
+- Shifted the rolling mean by 16 days, for the same reason.
+- Predicted log sales, because weekday effects are closer to percentages than fixed amounts, and RMSLE is measured on logs.
+- Removed December 25, January 1, and the rows whose lag falls on them from train only. Validation was not changed.
+
+Caution: four versions were compared on one 16-day window, so 0.1338 may be slightly optimistic.
+
+Next: set up MLflow to log these runs, add holiday features, and check the model on more than one validation window.
