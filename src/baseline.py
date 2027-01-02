@@ -1,18 +1,12 @@
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
+
+from metrics import rmsle
 
 DATA_PATH = Path("data/processed/scope.csv")
 VALID_DAYS = 16
 MATCH_KEYS = ["store_nbr", "family", "weekday"]
-
-
-def rmsle(actual, predicted):
-    """Return the root mean squared logarithmic error."""
-    log_error = np.log1p(predicted) - np.log1p(actual)
-    return np.sqrt(np.mean(log_error**2))
-
 
 data = pd.read_csv(DATA_PATH, parse_dates=["date"])
 data["weekday"] = data["date"].dt.day_of_week
@@ -29,5 +23,5 @@ last_week = last_week[MATCH_KEYS + ["sales"]].rename(columns={"sales": "predicti
 valid = valid.merge(last_week, on=MATCH_KEYS, how="left")
 
 print(valid[(valid["store_nbr"] == 44) & (valid["family"] == "GROCERY I")].head(8))
-print("Rows:", len(valid), "| Missing predictions:", valid["prediction"].isna().sum())
+print("Rows :", len(valid), "| Missing predictions:", valid["prediction"].isna().sum())
 print("Baseline RMSLE:", round(rmsle(valid["sales"], valid["prediction"]), 4))
